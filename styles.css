@@ -1,69 +1,112 @@
-
-body {
-    margin: 0;
-    background-color: #e9dfcb;
-    color: #263d32;
-    font-family: Georgia, "Times New Roman", serif;
-    line-height: 1.7;
-}
+@import url('https://fonts.googleapis.com/css2?family=Carattere&family=Cormorant+Garamond:ital,wght@1,600&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap');
 
 html {
     scroll-behavior: smooth;
 }
 
+body {
+    margin: 0;
+    background-color: #f8f1e5;
+    color: #305853;
+    font-family: 'Quicksand', sans-serif;
+    font-weight: 500;
+    line-height: 1.8;
+}
+
 .navigation {
-    background-color: #263d32;
+    background-color: #305853;
     padding: 18px;
     text-align: center;
+    border-bottom: 3px solid #dfb66e;
 }
 
 .navigation a {
-    color: #f8f2e5;
+    color: #fff8e9;
     margin: 0 15px;
     text-decoration: none;
+    font-weight: 600;
 }
 
 .navigation a:hover {
-    color: #d9b66f;
+    color: #dfb66e;
 }
 
 .banner {
-    background-color: #354e40;
-    color: #f8f2e5;
+    background:
+        radial-gradient(ellipse at bottom left,
+            #a46c40, transparent 45%),
+        radial-gradient(ellipse at top right,
+            #673d65, transparent 45%),
+        linear-gradient(125deg, #305853, #243c56);
+    color: #fff8e9;
     text-align: center;
     padding: 65px 20px;
-    border-bottom: 5px solid #b49a65;
+    border-bottom: 5px double #dfb66e;
 }
 
 .banner h1 {
-    font-size: 48px;
+    font-family: 'Carattere', cursive;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 400;
+    line-height: 1.2;
     margin: 0;
 }
 
 .banner p {
-    font-size: 22px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
     font-style: italic;
+    color: #f4d9a4;
 }
 
 .banner a {
-    color: #e5c68a;
+    color: #f4d9a4;
 }
 
 .content {
     max-width: 900px;
     margin: 30px auto;
-    padding: 30px;
-    background-color: #fffaf0;
-    border: 1px solid #b49a65;
-    border-radius: 6px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    padding: 35px;
+    background-color: #fffcf5;
+    border: 1px solid #d8c6a8;
+    border-radius: 30px 8px 30px 8px;
+    box-shadow: 0 5px 15px #00000012;
+}
+
+.content:nth-child(4n+1) {
+    background-color: #f5edf4;
+    border-top: 5px solid #673d65;
+}
+
+.content:nth-child(4n+2) {
+    background-color: #faf0e5;
+    border-top: 5px solid #9e2c21;
+}
+
+.content:nth-child(4n+3) {
+    background-color: #eaf1eb;
+    border-top: 5px solid #305853;
+}
+
+.content:nth-child(4n+4) {
+    background-color: #edf0f6;
+    border-top: 5px solid #243c56;
+}
+
+h2, h3 {
+    font-family: 'Playfair Display', Georgia, serif;
+    color: #673d65;
 }
 
 h2 {
-    color: #763f50;
-    font-size: 28px;
-    border-bottom: 1px solid #b49a65;
+    font-size: 30px;
+    border-bottom: 1px solid #dfb66e;
     padding-bottom: 10px;
+}
+
+h3 {
+    font-style: italic;
+    font-size: 22px;
 }
 
 ol > li {
@@ -72,13 +115,17 @@ ol > li {
 }
 
 ul li {
-    font-weight: normal;
+    font-weight: 500;
+}
+
+a {
+    color: #673d65;
 }
 
 img {
     max-width: 100%;
     height: auto;
-    border-radius: 6px;
+    border-radius: 25px 5px 25px 5px;
 }
 
 iframe {
@@ -88,26 +135,30 @@ iframe {
 
 .button {
     display: inline-block;
-    background-color: #763f50;
-    color: #fffaf0;
-    padding: 12px 24px;
+    background-color: #673d65;
+    color: #fff8e9;
+    padding: 12px 28px;
     text-decoration: none;
-    border-radius: 5px;
+    font-weight: 700;
+    border: 1px solid #dfb66e;
+    border-radius: 30px 8px 30px 8px;
 }
 
 .button:hover {
-    background-color: #542c39;
+    background-color: #9e2c21;
+    color: white;
 }
 
 .footer {
-    background-color: #263d32;
-    color: #f8f2e5;
+    background-color: #305853;
+    color: #fff8e9;
     text-align: center;
     padding: 25px;
+    border-top: 3px solid #dfb66e;
 }
 
 .footer a {
-    color: #e5c68a;
+    color: #f4d9a4;
 }
 
 @media (max-width: 960px) {
@@ -116,7 +167,8 @@ iframe {
         padding: 20px;
     }
 
-    .banner h1 {
-        font-size: 36px;
+    .navigation a {
+        display: inline-block;
+        margin: 5px 10px;
     }
 }

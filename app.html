@@ -7,6 +7,7 @@
     <title>Whimsy Architect</title>
 
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Carattere&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap');
         body {
             background: #e9dfcb;
             color: #263d32;
@@ -103,6 +104,82 @@
                 margin: 15px;
                 padding: 20px;
             }
+        }
+            @import url('https://fonts.googleapis.com/css2?family=Carattere&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap');
+
+        body {
+            background: #f8f1e5;
+            color: #305853;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            line-height: 1.8;
+        }
+
+        header {
+            background:
+                radial-gradient(ellipse at bottom left,
+                    #a46c40, transparent 45%),
+                radial-gradient(ellipse at top right,
+                    #673d65, transparent 45%),
+                linear-gradient(125deg, #305853, #243c56);
+            border-bottom: 5px double #dfb66e;
+            color: #fff8e9;
+            padding: 50px 20px;
+        }
+
+        h1 {
+            font-family: 'Carattere', cursive;
+            font-size: clamp(3rem, 7vw, 6rem);
+            font-weight: 400;
+            line-height: 1.2;
+        }
+
+        h2 {
+            color: #673d65;
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+        }
+
+        .container {
+            background: #fffcf5;
+            border: 1px solid #d8c6a8;
+            border-radius: 30px 8px 30px 8px;
+        }
+
+        select {
+            font-family: 'Quicksand', sans-serif;
+            color: #243c56;
+            border: 1px solid #d8c6a8;
+            background: #edf0f6;
+            border-radius: 12px 4px 12px 4px;
+        }
+
+        button {
+            background: #673d65;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 700;
+            border: 1px solid #dfb66e;
+            border-radius: 30px 8px 30px 8px;
+        }
+
+        button:hover {
+            background: #9e2c21;
+        }
+
+        #result {
+            background: #eaf1eb;
+            border-left: 5px solid #305853;
+            border-radius: 20px 5px 20px 5px;
+        }
+
+        footer {
+            background: #305853;
+            color: #fff8e9;
+            border-top: 3px solid #dfb66e;
+        }
+
+        header a, footer a {
+            color: #f4d9a4;
         }
     </style>
 </head>

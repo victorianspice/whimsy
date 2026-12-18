@@ -4,44 +4,251 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Whimsy Without Apology</title>
+    <title>Wonder &amp; Whimsy</title>
+
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Carattere&family=Cormorant+Garamond:ital,wght@1,600&family=Playfair+Display:ital,wght@0,600;1,500&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
         body {
-            background-color: #f8f2e5;
-            color: #263d32;
-            font-family: Georgia, serif;
+            background: #f8f1e5;
+            color: #305853;
+            font-family: 'Quicksand', sans-serif;
+            font-weight: 500;
+            line-height: 1.8;
         }
+
+        h2, h3 {
+            font-family: 'Playfair Display', Georgia, serif;
+            color: #673d65;
+        }
+
         .navbar, footer {
-            background-color: #263d32;
+            background: #305853;
         }
+
+        .navbar {
+            border-bottom: 3px solid #dfb66e;
+            padding: 15px 0;
+        }
+
+        .navbar-brand {
+            font-family: 'Carattere', cursive;
+            font-size: 2rem;
+        }
+
+        .navbar a {
+            text-decoration: none;
+        }
+
+        .navbar a:hover {
+            color: #dfb66e !important;
+        }
+
         .hero {
-            background-color: #354e40;
-            color: #f8f2e5;
-            padding: 100px 20px;
+            background:
+                radial-gradient(ellipse at bottom left,
+                    #a46c40, transparent 45%),
+                radial-gradient(ellipse at top right,
+                    #673d65, transparent 45%),
+                linear-gradient(125deg, #305853, #243c56);
+            color: #fff8e9;
+            padding: 95px 20px;
+            text-align: center;
+            border-bottom: 5px double #dfb66e;
+        }
+
+        .hero h1 {
+            font-family: 'Carattere', cursive;
+            font-size: clamp(3.5rem, 8vw, 8rem);
+            line-height: 1.1;
+            font-weight: 400;
+        }
+
+        .tagline {
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 2rem;
+            color: #f4d9a4;
+            font-style: italic;
+        }
+
+        .ornament {
+            color: #dfb66e;
+            font-size: 1.6rem;
+            letter-spacing: 10px;
+        }
+
+        .intro {
+            max-width: 850px;
+            margin: 0 auto 50px;
+        }
+
+        .card {
+            height: 100%;
+            border-radius: 30px 8px 30px 8px;
+            padding: 28px;
+            border-top: 5px solid var(--accent);
+            box-shadow: 0 5px 15px #0000000d;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: var(--accent);
+            font-style: italic;
+            font-size: 1.6rem;
+        }
+
+        .wear {
+            --accent: #673d65;
+            background: #f5edf4;
+        }
+
+        .live {
+            --accent: #9e2c21;
+            background: #faf0e5;
+        }
+
+        .public {
+            --accent: #305853;
+            background: #eaf1eb;
+        }
+
+        .play {
+            --accent: #243c56;
+            background: #edf0f6;
+        }
+
+        .gallery-title {
+            font-family: 'Carattere', cursive;
+            font-size: 4rem;
+            font-weight: 400;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            margin-top: 35px;
+        }
+
+        .gallery figure {
+            background: #fffcf5;
+            padding: 10px;
+            border: 1px solid #d8c6a8;
+            border-radius: 25px 5px 25px 5px;
+            box-shadow: 0 5px 15px #00000012;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .gallery img {
+            width: 100%;
+            height: 290px;
+            object-fit: cover;
+            border-radius: 18px 3px 18px 3px;
+            transition: transform 0.5s;
+        }
+
+        .gallery img:hover {
+            transform: scale(1.025);
+        }
+
+        .gallery figcaption {
+            padding: 12px 8px;
             text-align: center;
         }
-        .card {
-            background-color: #fffaf0;
-            border: 1px solid #b49a65;
-            height: 100%;
+
+        .gallery h3 {
+            font-style: italic;
+            font-size: 1.3rem;
         }
+
+        .photo-credit {
+            color: #52665c;
+            font-size: 0.7rem;
+        }
+
+        .photo-credit a {
+            color: inherit;
+        }
+
         .btn-whimsy {
-            background-color: #763f50;
+            background: #673d65;
+            color: white;
+            border: 1px solid #dfb66e;
+            border-radius: 30px 8px 30px 8px;
+            padding: 12px 28px;
+            font-weight: 700;
+        }
+
+        .btn-whimsy:hover {
+            background: #9e2c21;
             color: white;
         }
-        .btn-whimsy:hover {
-            background-color: #542c39;
-            color: white;
+
+        .hero .btn-whimsy {
+            background: #dfb66e;
+            color: #243c56;
+        }
+
+        .invitation {
+            margin: 60px 0 25px;
+            padding: 45px 25px;
+            background: #f0e4d1;
+            border: 4px double #b99b6a;
+            border-radius: 8px 45px 8px 45px;
+        }
+
+        footer {
+            border-top: 3px solid #dfb66e;
+        }
+
+        @media (max-width: 900px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .navbar .container {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            .hero {
+                padding: 65px 20px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card, .gallery img {
+                transition: none;
+            }
+
+            .card:hover, .gallery img:hover {
+                transform: none;
+            }
         }
     </style>
 </head>
+
 <body>
 
 <nav class="navbar navbar-dark">
     <div class="container">
-        <a class="navbar-brand" href="index.html">Whimsy Without Apology</a>
-        <div class="d-flex gap-3">
+        <a class="navbar-brand" href="index.html">
+            Wonder &amp; Whimsy 
+        </a>
+        <div class="d-flex gap-3 flex-wrap">
             <a class="text-light" href="index.html">Home</a>
             <a class="text-light" href="resume.html">Résumé</a>
             <a class="text-light" href="scratch.html">Explore Whimsy</a>
@@ -50,18 +257,20 @@
 </nav>
 
 <header class="hero">
-    <h1 class="display-3">Whimsy Without Apology</h1>
-    <p class="fs-4 fst-italic">Wonder has no age limit.</p>
-    <a href="scratch.html" class="btn btn-whimsy btn-lg mt-3">
+    <div class="ornament" aria-hidden="true">❦ ✧ ❦</div>
+    <h1>A Wonderful Whimsical World</h1>
+    <p class="tagline">Wonder has no age limit.</p>
+
+    <a href="scratch.html" class="btn btn-whimsy mt-3">
         Reclaim Your Wonder
     </a>
 </header>
 
 <main class="container py-5">
 
-    <section class="text-center mb-5">
+    <section class="intro text-center">
         <h2>Why Should Wonder Belong Only to Children?</h2>
-        <p class="lead mx-auto" style="max-width: 800px;">
+        <p class="lead mt-4">
             Adulthood does not have to mean abandoning imagination.
             From the clothes we wear to the spaces we inhabit,
             we can choose to create a world filled with color,
@@ -72,41 +281,138 @@
 
     <div class="row g-4">
         <div class="col-md-6 col-lg-3">
-            <div class="card p-4">
+            <div class="card wear">
                 <h3>What We Wear</h3>
-                <p>Fantasy-inspired fashion, historical clothing,
-                and unapologetic self-expression.</p>
+                <p>Expressive fashion, unexpected details,
+                    and unapologetic individuality.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-3">
-            <div class="card p-4">
+            <div class="card live">
                 <h3>Where We Live</h3>
-                <p>Embracing color, craftsmanship, maximalism,
-                and spaces filled with personality.</p>
+                <p>Color, craftsmanship, imaginative interiors,
+                    and spaces filled with personality.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-3">
-            <div class="card p-4">
-                <h3>Public Spaces</h3>
-                <p>Reimagining hospitals, businesses, and public
-                spaces as places of curiosity and delight.</p>
+            <div class="card public">
+                <h3>Where We Work</h3>
+                <p>Reimagining hospitals, businesses and workplaces
+                    as places of curiosity and delight.</p>
             </div>
         </div>
 
         <div class="col-md-6 col-lg-3">
-            <div class="card p-4">
+            <div class="card play">
                 <h3>How We Play</h3>
-                <p>Fantasy balls, Renaissance fairs, adventures,
-                and imaginative experiences for adults.</p>
+                <p>Fantasy balls, festivals, adventures,
+                    and imaginative experiences for adults.</p>
             </div>
         </div>
     </div>
 
-    <section class="text-center py-5">
+    <section class="py-5 mt-4">
+        <div class="text-center">
+            <h2 class="gallery-title">A World of Whimsy</h2>
+            <p class="lead">
+                There is no single way to live imaginatively.
+            </p>
+        </div>
+
+        <div class="gallery">
+
+            <figure>
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Hundertwasserhaus_facade.jpg/960px-Hundertwasserhaus_facade.jpg"
+                    alt="Colorful Hundertwasser architecture in Vienna"
+                    loading="lazy">
+                <figcaption>
+                    <h3>Architecture with Personality</h3>
+                    <p>Buildings need not be ordinary.</p>
+                    <div class="photo-credit">
+                        <a href="https://commons.wikimedia.org/wiki/File:Hundertwasserhaus_facade.jpg">Gromane</a> |
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.pexels.com/photos/35076909/pexels-photo-35076909/free-photo-of-fashionable-women-shopping-in-vibrant-outfits.jpeg?auto=compress&amp;w=1000"
+                    alt="Women wearing colorful coats on a city street"
+                    loading="lazy">
+                <figcaption>
+                    <h3>Dress for Delight</h3>
+                    <p>Bring individuality into everyday fashion.</p>
+                    <div class="photo-credit">
+                        <a href="https://www.pexels.com/photo/fashionable-women-shopping-in-vibrant-outfits-35076909/">Thang Nguyen / Pexels</a>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Friends_Work_Here.jpg/960px-Friends_Work_Here.jpg"
+                    alt="Creative coworking space in Brooklyn"
+                    loading="lazy">
+                <figcaption>
+                    <h3>Imagination at Work</h3>
+                    <p>Professional spaces can have character, too.</p>
+                    <div class="photo-credit">
+                        <a href="https://commons.wikimedia.org/wiki/File:Friends_Work_Here.jpg">Mathias Jakobsen</a> |
+                        <a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Interior_view_of_Livraria_Lello_01.jpg/960px-Interior_view_of_Livraria_Lello_01.jpg"
+                    alt="Ornate interior of Livraria Lello bookstore"
+                    loading="lazy">
+                <figcaption>
+                    <h3>Extraordinary Businesses</h3>
+                    <p>Make shopping an experience of discovery.</p>
+                    <div class="photo-credit">
+                        <a href="https://commons.wikimedia.org/wiki/File:Interior_view_of_Livraria_Lello_01.jpg">John Samuel</a> |
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://images.pexels.com/photos/7948728/pexels-photo-7948728.jpeg?auto=compress&amp;w=800"
+                    alt="Man wearing a distinctive plaid suit"
+                    loading="lazy">
+                <figcaption>
+                    <h3>Unexpected Elegance</h3>
+                    <p>Personal style and professionalism can coexist.</p>
+                    <div class="photo-credit">
+                        <a href="https://www.pexels.com/photo/a-man-in-a-plaid-suit-7948728/">Safa Bakırcı / Pexels</a>
+                    </div>
+                </figcaption>
+            </figure>
+
+            <figure>
+                <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/Colorful_Umbrellas.jpg/960px-Colorful_Umbrellas.jpg"
+                    alt="Colorful umbrellas suspended over a public street"
+                    loading="lazy">
+                <figcaption>
+                    <h3>Wonder in Ordinary Places</h3>
+                    <p>Even a daily walk can become an adventure.</p>
+                    <div class="photo-credit">
+                        <a href="https://commons.wikimedia.org/wiki/File:Colorful_Umbrellas.jpg">Ladhra</a> |
+                        <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+                    </div>
+                </figcaption>
+            </figure>
+
+        </div>
+    </section>
+
+    <section class="invitation text-center">
+        <div class="ornament" aria-hidden="true">❦</div>
         <h2>Imagine the Possibilities</h2>
         <p>What would the world look like if we designed for delight?</p>
+
         <a href="app.html" class="btn btn-whimsy">
             Try the Whimsy Architect
         </a>
@@ -115,7 +421,7 @@
 </main>
 
 <footer class="text-light text-center p-4">
-    Created by Stephanie Rivera | BYU IS 201
+    Created by Stephanie Hancock Rivera | BYU IS 201
 </footer>
 
 </body>
