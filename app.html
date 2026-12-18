@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whimsy Architect</title>
+
+    <style>
+        body {
+            background: #e9dfcb;
+            color: #263d32;
+            font-family: Georgia, serif;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #263d32;
+            color: #f8f2e5;
+            text-align: center;
+            padding: 35px 20px;
+            border-bottom: 5px solid #b89b5e;
+        }
+
+        header a {
+            color: #f8f2e5;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 30px auto;
+            padding: 30px;
+            background: #f8f2e5;
+            border: 1px solid #b89b5e;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px #0002;
+        }
+
+        h1 {
+            font-size: 38px;
+            margin: 0;
+        }
+
+        h2 {
+            color: #763f50;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        select {
+            width: 100%;
+            padding: 12px;
+            margin-top: 5px;
+            font-size: 16px;
+            font-family: Georgia, serif;
+            border: 1px solid #b89b5e;
+            border-radius: 5px;
+            background: white;
+        }
+
+        button {
+            background: #763f50;
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 5px;
+            font-family: Georgia, serif;
+            font-size: 18px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background: #59303c;
+        }
+
+        #result {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: #e4eadf;
+            border-left: 5px solid #263d32;
+            border-radius: 5px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+        }
+
+        a {
+            color: #763f50;
+        }
+
+        @media (max-width: 750px) {
+            .container {
+                margin: 15px;
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>Whimsy Architect</h1>
+    <p>Ordinary spaces. Extraordinary possibilities.</p>
+    <a href="scratch.html">Return to Reclaiming Whimsy</a>
+</header>
+
+<div class="container">
+
+    <h2>Design a More Wonderful World</h2>
+
+    <p>
+        Choose a space, your available budget, and how boldly
+        you want to embrace whimsy. Discover how imagination
+        can transform everyday environments.
+    </p>
+
+    <label for="space">What space are you transforming?</label>
+
+    <select id="space">
+        <option value="hospital">Hospital</option>
+        <option value="office">Office</option>
+        <option value="retail">Retail Store</option>
+        <option value="home">Home</option>
+        <option value="restaurant">Restaurant</option>
+        <option value="park">Public Park</option>
+    </select>
+
+    <label for="budget">What is your budget?</label>
+
+    <select id="budget">
+        <option value="low">Small — Under $500</option>
+        <option value="medium">Moderate — $500 to $5,000</option>
+        <option value="high">Grand — Over $5,000</option>
+    </select>
+
+    <label for="boldness">How adventurous are you?</label>
+
+    <select id="boldness">
+        <option value="subtle">A Touch of Magic</option>
+        <option value="playful">Delightfully Playful</option>
+        <option value="bold">Whimsy Without Apology</option>
+    </select>
+
+    <button onclick="generateIdea()">
+        Reveal My Whimsical Design
+    </button>
+
+    <div id="result" aria-live="polite">
+        <h2>Your Whimsical Vision</h2>
+        <p id="idea"></p>
+        <p id="styleIdea"></p>
+    </div>
+
+</div>
+
+<footer>
+    <p>Wonder has no age limit.</p>
+    <a href="index.html">Home</a> |
+    <a href="scratch.html">Explore Whimsy</a>
+    <p>Created by Stephanie Hancock Rivera with AI collaboration.</p>
+</footer>
+
+<script>
+
+const ideas = {
+    hospital: {
+        low: [
+            "Create a rotating gallery of fantastical artwork.",
+            "Install a wall of illustrated riddles and hidden creatures."
+        ],
+        medium: [
+            "Transform a waiting room into an enchanted forest.",
+            "Create an interactive wall of lights and sounds."
+        ],
+        high: [
+            "Install a musical staircase alongside accessible pathways.",
+            "Build an immersive indoor garden with interactive sculptures."
+        ]
+    },
+
+    office: {
+        low: [
+            "Give meeting rooms imaginative names and illustrated signs.",
+            "Create a communal puzzle and imagination corner."
+        ],
+        medium: [
+            "Build a fantasy-inspired reading and relaxation nook.",
+            "Create a meeting room inspired by a medieval library."
+        ],
+        high: [
+            "Transform the break room into an enchanted woodland.",
+            "Create an immersive storytelling lounge with hidden doors."
+        ]
+    },
+
+    retail: {
+        low: [
+            "Hide miniature fairy doors throughout the store.",
+            "Create imaginative window displays that tell a story."
+        ],
+        medium: [
+            "Design a treasure-hunt experience for shoppers.",
+            "Create a fantasy-inspired entrance with theatrical lighting."
+        ],
+        high: [
+            "Build a storefront resembling a fantastical village.",
+            "Create immersive themed shopping rooms with interactive displays."
+        ]
+    },
+
+    home: {
+        low: [
+            "Create a magical reading corner with lights and cushions.",
+            "Display antique keys, maps, and fantastical artwork."
+        ],
+        medium: [
+            "Transform a room into a medieval-inspired library.",
+            "Create an enchanted garden seating area."
+        ],
+        high: [
+            "Install a secret bookcase door leading to a hidden room.",
+            "Design a custom fantasy-inspired library with carved woodwork."
+        ]
+    },
+
+    restaurant: {
+        low: [
+            "Design menus resembling old-fashioned storybooks.",
+            "Give tables imaginative names inspired by mythical places."
+        ],
+        medium: [
+            "Create an enchanted tavern dining experience.",
+            "Install theatrical lighting and storytelling artwork."
+        ],
+        high: [
+            "Build a dining room inspired by a grand fantasy castle.",
+            "Create immersive themed dining rooms with magical scenery."
+        ]
+    },
+
+    park: {
+        low: [
+            "Create a walking trail with riddles and hidden fairy doors.",
+            "Install colorful stepping stones and storytelling signs."
+        ],
+        medium: [
+            "Build a whimsical sculpture trail for all ages.",
+            "Install outdoor musical instruments for visitors."
+        ],
+        high: [
+            "Create an interactive musical garden.",
+            "Build an imaginative adventure park designed for adults and children."
+        ]
+    }
+};
+
+const styles = {
+    subtle: "Design approach: Use understated details, warm lighting, and small surprises that reward curiosity.",
+
+    playful: "Design approach: Introduce expressive colors, interactive elements, and unexpected opportunities for discovery.",
+
+    bold: "Design approach: Embrace theatrical scenery, rich colors, immersive storytelling, and unapologetic imagination."
+};
+
+function generateIdea() {
+    const space = document.getElementById("space").value;
+    const budget = document.getElementById("budget").value;
+    const boldness = document.getElementById("boldness").value;
+
+    const options = ideas[space][budget];
+
+    const randomIdea =
+        options[Math.floor(Math.random() * options.length)];
+
+    document.getElementById("idea").textContent = randomIdea;
+
+    document.getElementById("styleIdea").textContent =
+        styles[boldness];
+
+    document.getElementById("result").style.display = "block";
+}
+
+</script>
+
+</body>
+</html>
